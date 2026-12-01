@@ -180,7 +180,7 @@ body.un-site { margin: 0; background: var(--un-bg); color: var(--un-text); font:
 .un-service-category h3, .un-hours :is(h2,h3), .un-visit-contact :is(h2,h3), .un-feedback h2, .un-booking-help h3, .un-team h2 { font-size: clamp(1.65rem, 3vw, 2.65rem); margin-bottom: 14px; }
 .un-price-list { list-style: none; display: grid; gap: 5px; margin: 0; padding: 0; }
 .un-price-list li { border: 1px solid var(--un-line); background: var(--un-section-surface, var(--un-panel)); }
-.un-price-list a { display: flex; align-items: center; gap: clamp(8px, 2.4vw, 30px); padding: 12px clamp(8px, 2vw, 20px); text-decoration: none; }
+.un-price-list :is(a, .un-price-row) { display: flex; align-items: center; gap: clamp(8px, 2.4vw, 30px); padding: 12px clamp(8px, 2vw, 20px); text-decoration: none; }
 .un-price-list a:hover .un-price-name strong { color: var(--un-accent-text); }
 .un-price-name { flex: 1; min-width: 0; }
 .un-price-name strong { display: block; color: var(--un-title-ink, var(--un-text)); font-family: var(--un-title-font, var(--un-heading)); font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.2; font-weight: var(--un-title-weight, 400); font-style: var(--un-title-style, normal); }

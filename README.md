@@ -13,7 +13,7 @@ Upload the ZIP as an unpublished theme. Home uses the built-in homepage route. C
 | About | `about-uncle-naffy` | `un-about` |
 | Book Appointment | `book-appointment` | `un-book` |
 
-In the Theme Editor, select the logo, palette, fonts, links and verified contact details. Replace the illustrative photographs through the image pickers in each page’s sections and blocks. The homepage animates its default aerial image and accepts approved aerial video through its Shopify-hosted video picker. The price rows have editable photos and support a text-only view through their **Show service images** switch.
+In the Theme Editor, select the logo, palette, fonts, links and verified contact details. Replace the illustrative photographs through the image pickers in each page’s sections and blocks. The homepage animates its default aerial image and accepts approved aerial video through its Shopify-hosted video picker. In the Price List section, edit each service’s title, description, duration and price. Services sharing a **Category heading** appear together; use a different category name to add another heading, and remove the rows in a category to remove that heading. The price rows support custom photos or a text-only view through **Show service images**.
 
 ## Theme Editor styling
 
