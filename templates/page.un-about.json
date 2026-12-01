@@ -12,6 +12,9 @@
   "sections": {
     "founder": {
       "type": "un-editorial",
+      "custom_css": [
+        ".un-prose {max-width: 60ch;}"
+      ],
       "settings": {
         "anchor": "about",
         "eyebrow": "Behind the chair",
