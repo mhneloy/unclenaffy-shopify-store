@@ -57,135 +57,136 @@
     "services": {
       "type": "un-services",
       "blocks": {
-        "haircut": {
+        "beard": {
           "type": "service",
-          "disabled": true,
           "settings": {
-            "title": "ADULT SERVICES",
-            "category": "Haircut, beard & enhancement",
-            "description": "A tailored cut with a clean finish.",
-            "duration": "30 min",
+            "category": "ADULT SERVICES",
+            "title": "Haircut, beard & enhancement",
+            "description": "",
+            "duration": "",
             "price": "£55",
             "from": false,
             "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "fade",
-            "icon": "cut",
             "link": ""
           }
         },
-        "beard": {
+        "haircut": {
           "type": "service",
           "settings": {
-            "title": "ADULT SERVICES",
-            "category": "Haircuts & grooming",
-            "description": "Shape and definition for your beard.",
-            "duration": "20 min",
-            "price": "$25",
+            "category": "ADULT SERVICES",
+            "title": "Haircut & beard",
+            "description": "",
+            "duration": "",
+            "price": "£50",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "beard",
-            "icon": "beard",
             "link": ""
           }
         },
         "combo": {
           "type": "service",
           "settings": {
-            "title": "Haircut & Beard",
-            "category": "Haircuts & grooming",
-            "description": "A cut and beard trim in one appointment.",
-            "duration": "45 min",
-            "price": "$55",
+            "category": "TEENAGERS (16-19)",
+            "title": "Haircut, beard & enhancement",
+            "description": "",
+            "duration": "",
+            "price": "£45",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "classic",
-            "icon": "combo",
+            "link": ""
+          }
+        },
+        "service_grDTwr": {
+          "type": "service",
+          "settings": {
+            "category": "TEENAGERS (16-19)",
+            "title": "Haircut & beard",
+            "description": "",
+            "duration": "",
+            "price": "£40",
+            "from": false,
+            "demo": false,
+            "visible": true,
+            "alt": "",
             "link": ""
           }
         },
         "shave": {
           "type": "service",
           "settings": {
-            "title": "Hot Towel Shave",
-            "category": "Haircuts & grooming",
-            "description": "A traditional shave with hot towel preparation.",
-            "duration": "30 min",
-            "price": "$40",
+            "category": "CHILDREN (5-15)",
+            "title": "Haircut & enhancement",
+            "description": "",
+            "duration": "",
+            "price": "£30",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "towel",
-            "icon": "beard",
             "link": ""
           }
         },
         "colour": {
           "type": "service",
           "settings": {
-            "title": "Hair Color",
-            "category": "Haircuts & grooming",
-            "description": "Colour work with time to discuss the finish.",
-            "duration": "60 min",
-            "price": "$70",
+            "category": "GROOMING SERVICES",
+            "title": "Shape-up & beard line-up",
+            "description": "",
+            "duration": "",
+            "price": "£20",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "crop",
-            "icon": "cut",
+            "link": ""
+          }
+        },
+        "service_MkAAaF": {
+          "type": "service",
+          "settings": {
+            "category": "GROOMING SERVICES",
+            "title": "Shape-up only",
+            "description": "",
+            "duration": "",
+            "price": "£15",
+            "from": false,
+            "demo": false,
+            "visible": true,
+            "alt": "",
             "link": ""
           }
         },
         "scalp": {
           "type": "service",
           "settings": {
-            "title": "Scalp Treatment",
-            "category": "Add-ons",
-            "description": "A grooming add-on focused on the scalp.",
-            "duration": "Varies",
-            "price": "$15",
+            "category": "VIP SERVICE",
+            "title": "Express service",
+            "description": "no waiting time",
+            "duration": "",
+            "price": "£130",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
-            "demo_image": "tools",
-            "icon": "combo",
-            "link": ""
-          }
-        },
-        "conditioning": {
-          "type": "service",
-          "settings": {
-            "title": "Beard Conditioning",
-            "category": "Add-ons",
-            "description": "A conditioning add-on for beard care.",
-            "duration": "Varies",
-            "price": "$10",
-            "from": false,
-            "demo": true,
-            "visible": true,
-            "alt": "",
-            "demo_image": "beard",
-            "icon": "beard",
             "link": ""
           }
         }
       },
       "block_order": [
-        "haircut",
         "beard",
+        "haircut",
         "combo",
+        "service_grDTwr",
         "shave",
         "colour",
-        "scalp",
-        "conditioning"
+        "service_MkAAaF",
+        "scalp"
       ],
       "settings": {
         "layout": "list",
@@ -194,7 +195,9 @@
         "copy": "",
         "show_images": true,
         "columns": 3,
-        "background": "",
+        "cta": "Book appointment",
+        "cta_link": "",
+        "photo_note": "",
         "space": 56,
         "mobile_space": 52,
         "padding_top": -4,
@@ -203,10 +206,13 @@
         "mobile_padding_bottom": -4,
         "margin_top": 0,
         "margin_bottom": 0,
+        "background": "",
+        "surface_color": "",
         "heading_color": "",
         "body_color": "",
         "eyebrow_color": "",
         "detail_color": "",
+        "price_color": "",
         "button_background": "",
         "button_text": "",
         "heading_type": "default:default",
@@ -215,9 +221,7 @@
         "body_size": 0,
         "eyebrow_type": "default:default",
         "detail_type": "default:default",
-        "button_type": "default:default",
-        "surface_color": "",
-        "price_color": ""
+        "button_type": "default:default"
       }
     }
   },
