@@ -1,0 +1,174 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "unclenaffy",
+  "sections": {
+    "founder": {
+      "type": "un-editorial",
+      "settings": {
+        "anchor": "about",
+        "eyebrow": "Behind the chair",
+        "heading": "Meet Uncle Naffy.",
+        "founder_name": "",
+        "main_heading": true,
+        "copy": "<p>Uncle Naffy began cutting hair at the age of 15. In 2020, he turned his passion into a profession, moving from West London to East London for a fresh start and establishing Uncle Naffy Barber.<br/><br/>Recognized for his distinctive new-school barbering style and signature taper fade, Uncle Naffy has become an influential figure in London's modern barbering culture, shaping trends and inspiring a new generation of clients and barbers. Known for consistently delivering exceptional quality and never missing, he has built a reputation for precision, creativity and excellence.<br/><br/>His vision is to take his influence from the streets of London to the global stage, establishing Uncle Naffy as an internationally recognized luxury grooming and premium unisex haircare brand. His ambition is to create signature haircare destinations across the world's major cities, develop innovative products and bring diverse cultures together through the universal language of hair.<br/><br/>Beyond international expansion, his purpose is to redefine luxury haircare, create opportunities for future generations and build a British-born brand that influences global culture and sets its own industry standards.<br/><br/>Rooted in London. Designed for the world. Built to inspire generations.</p>",
+        "note": "",
+        "alt": "",
+        "demo_image": "portrait",
+        "demo_alt": "Illustrative portrait of a barber from behind",
+        "demo_caption": "Illustrative barber portrait",
+        "ratio": "landscape",
+        "alignment": "right",
+        "banner": false,
+        "cta": "",
+        "destination": "about",
+        "link": "",
+        "background": "",
+        "space": 56,
+        "mobile_space": 40,
+        "padding_top": -4,
+        "padding_bottom": -4,
+        "mobile_padding_top": -4,
+        "mobile_padding_bottom": -4,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "heading_color": "",
+        "body_color": "",
+        "eyebrow_color": "",
+        "detail_color": "",
+        "button_background": "",
+        "button_text": "",
+        "heading_type": "default:default",
+        "heading_size": 0,
+        "body_type": "default:default",
+        "body_size": 0,
+        "eyebrow_type": "default:default",
+        "detail_type": "default:default",
+        "button_type": "default:default"
+      }
+    },
+    "vision": {
+      "type": "un-editorial",
+      "settings": {
+        "anchor": "",
+        "eyebrow": "The approach",
+        "heading": "Care in every cut.",
+        "founder_name": "",
+        "main_heading": false,
+        "copy": "<p>Start with a conversation about shape, length and upkeep. Then consider the small details that make the cut work for you, from how a fade blends to how your neckline grows out.</p>",
+        "note": "",
+        "alt": "",
+        "demo_image": "tools",
+        "demo_alt": "Illustrative photo of scissors, a comb and clippers",
+        "demo_caption": "Illustrative photography",
+        "ratio": "landscape",
+        "alignment": "left",
+        "banner": false,
+        "cta": "See the service menu",
+        "destination": "prices",
+        "link": "",
+        "background": "",
+        "space": 80,
+        "mobile_space": 52,
+        "padding_top": -4,
+        "padding_bottom": -4,
+        "mobile_padding_top": -4,
+        "mobile_padding_bottom": -4,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "heading_color": "",
+        "body_color": "",
+        "eyebrow_color": "",
+        "detail_color": "",
+        "button_background": "",
+        "button_text": "",
+        "heading_type": "default:default",
+        "heading_size": 0,
+        "body_type": "default:default",
+        "body_size": 0,
+        "eyebrow_type": "default:default",
+        "detail_type": "default:default",
+        "button_type": "default:default"
+      }
+    },
+    "craft": {
+      "type": "un-gallery",
+      "blocks": {
+        "hands": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative close-up of a barber working on a fade",
+            "caption": "Clipper work",
+            "demo": "chair"
+          }
+        },
+        "studio": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative photo of an empty black leather barber chair",
+            "caption": "The barber chair",
+            "demo": "studio"
+          }
+        },
+        "crop": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative photo of a barber finishing a textured crop",
+            "caption": "Texture and finish",
+            "demo": "crop"
+          }
+        }
+      },
+      "block_order": [
+        "hands",
+        "studio",
+        "crop"
+      ],
+      "settings": {
+        "eyebrow": "A closer look",
+        "heading": "Inside the chair.",
+        "cta": "View the gallery",
+        "destination": "gallery",
+        "ratio": "portrait",
+        "columns": 3,
+        "feature_first": false,
+        "mobile_columns": "2",
+        "background": "",
+        "space": 88,
+        "mobile_space": 52,
+        "padding_top": -4,
+        "padding_bottom": -4,
+        "mobile_padding_top": -4,
+        "mobile_padding_bottom": -4,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "heading_color": "",
+        "body_color": "",
+        "eyebrow_color": "",
+        "detail_color": "",
+        "button_background": "",
+        "button_text": "",
+        "surface_color": "",
+        "heading_type": "default:default",
+        "heading_size": 0,
+        "body_type": "default:default",
+        "body_size": 0,
+        "eyebrow_type": "default:default",
+        "detail_type": "default:default",
+        "button_type": "default:default"
+      }
+    }
+  },
+  "order": [
+    "founder",
+    "vision",
+    "craft"
+  ]
+}
