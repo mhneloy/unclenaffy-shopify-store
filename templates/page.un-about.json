@@ -107,6 +107,7 @@
         "hands": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/a3b04716-de76-4db8-a283-514402d2a709.jpg",
             "alt": "Illustrative close-up of a barber working on a fade",
             "caption": "Clipper work",
             "demo": "chair"
@@ -115,6 +116,7 @@
         "studio": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/228c79a9-eba6-4d12-b7e5-4095166f589f.jpg",
             "alt": "Illustrative photo of an empty black leather barber chair",
             "caption": "The barber chair",
             "demo": "studio"
