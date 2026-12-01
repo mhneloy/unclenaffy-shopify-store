@@ -59,14 +59,15 @@
       "blocks": {
         "haircut": {
           "type": "service",
+          "disabled": true,
           "settings": {
             "title": "ADULT SERVICES",
             "category": "Haircut, beard & enhancement",
             "description": "A tailored cut with a clean finish.",
             "duration": "30 min",
-            "price": "$35",
+            "price": "£55",
             "from": false,
-            "demo": true,
+            "demo": false,
             "visible": true,
             "alt": "",
             "demo_image": "fade",
@@ -77,7 +78,7 @@
         "beard": {
           "type": "service",
           "settings": {
-            "title": "Beard Trim",
+            "title": "ADULT SERVICES",
             "category": "Haircuts & grooming",
             "description": "Shape and definition for your beard.",
             "duration": "20 min",
