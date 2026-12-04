@@ -147,6 +147,22 @@ body:not(.un-home) > #shopify-section-un-header:has(.un-header--sticky) { positi
 .un-editorial--banner .un-editorial-media::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #111110f2, #111110b9 34%, #11111025 74%); }
 .un-editorial--banner .un-editorial-media figcaption { z-index: 1; left: auto; right: var(--un-gutter); }
 .un-editorial-media figcaption { position: absolute; bottom: 10px; left: 12px; border: 1px solid #f5f2ed32; background: #111110e6; color: var(--un-detail-ink, #f5f2ed); padding: 4px 8px; font-size: .8125rem; }
+.un-video { border-top: 1px solid var(--un-line); }
+.un-video-heading { display: grid; gap: 14px; margin-bottom: clamp(24px, 4vw, 42px); }
+.un-video-heading .un-prose { max-width: 55ch; }
+.un-video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 60rem;
+  max-width: min(60rem, calc(75svh * var(--un-video-ratio)));
+  margin-inline: auto;
+  aspect-ratio: var(--un-video-ratio);
+  border: 1px solid var(--un-line);
+  background: var(--un-panel);
+}
+.un-video-frame :is(video, .un-video-placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.un-video-frame video { display: block; object-fit: contain; }
+.un-video-frame .un-video-placeholder { display: grid; place-items: center; padding: 16px; color: var(--un-muted); text-align: center; }
 .un-section :is(figcaption, .un-note, .un-price-duration, .un-service-duration, .un-map-label, a:not(.un-button, .un-service-card, .un-price-list a)),
 .un-footer :is(.un-footer-bottom, a:not(.un-brand)) {
   font-family: var(--un-detail-font, inherit);
