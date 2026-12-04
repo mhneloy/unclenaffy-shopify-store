@@ -1,0 +1,42 @@
+{% unless customer or template.directory == 'customers' %}
+  {% assign show_login = false %}
+  {% if shop.customer_accounts_enabled or shop.customer_accounts_optional %}
+    {% assign show_login = true %}
+  {% endif %}
+  <dialog class="un-site un-offers" data-un-offers aria-labelledby="UnOffersTitle" aria-describedby="UnOffersDescription">
+    <button class="un-offers-close" type="button" data-un-offers-close aria-label="Close offers" autofocus>&times;</button>
+    <h2 id="UnOffersTitle">Exclusive offers</h2>
+    <p id="UnOffersDescription">
+      {% if show_login %}
+        Subscribe or log in to get access to exclusive Uncle Naffy offers and promotions.
+      {% else %}
+        Subscribe to receive exclusive Uncle Naffy offers and promotions by email.
+      {% endif %}
+    </p>
+    {% form 'customer', id: 'UnOffersForm' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {% if form.posted_successfully? %}
+        <p class="un-offers-feedback" role="status" data-un-offers-feedback>Thanks for subscribing.</p>
+      {% else %}
+        <label for="UnOffersEmail">Email address</label>
+        <input
+          id="UnOffersEmail"
+          type="email"
+          name="contact[email]"
+          value="{{ form.email | escape }}"
+          autocomplete="email"
+          autocapitalize="off"
+          required
+          {% if form.errors %}aria-invalid="true" aria-describedby="UnOffersErrors"{% endif %}
+        >
+        {% if form.errors %}
+          <div class="un-offers-feedback" id="UnOffersErrors" role="alert" data-un-offers-feedback>{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <button class="un-button" type="submit">Subscribe</button>
+      {% endif %}
+    {% endform %}
+    {% if show_login %}
+      <a class="un-offers-login" href="{{ routes.account_login_url }}">Log in</a>
+    {% endif %}
+  </dialog>
+{% endunless %}

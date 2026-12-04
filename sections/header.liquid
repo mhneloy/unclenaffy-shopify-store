@@ -1,61 +1,31 @@
-{%- liquid
-  assign layout_header = section.settings.layout_header
-  assign header_border_color = section.settings.background | color_mix: section.settings.textcolor, 86
-  assign type_sticky = section.settings.type_sticky
-  assign height_header = section.settings.height_header
-  assign logoLeftNavigation = section.settings.logo_left_navigation
-  assign setWidth = section.settings.setwidth
--%}
-{% render 'header-oncss', layout_header: layout_header, header_border_color: header_border_color, type_sticky: type_sticky %}
-<!-- header.liquid -->
-<header class="{% if section.settings.menu_active == 'thick-line' %} thick-lineactive {% endif %} {{ layout_header }} size-header-{{ height_header }} section-{{ section.id }} site-header page-element is-moved-by-drawer 
-  header-{{ type_sticky }}
-  {% if type_sticky == 'sticky' or type_sticky == 'sticky-top' %}
-    site-header--sticky
-  {% endif %} 
-  {% if section.settings.enable_transparent %} site-header--transparent {% if section.settings.enable_white %}site-header-white {% endif %} {% endif %} site-header--full 
-  {% if template contains 'index' %} index-header {% endif %}" 
-  role="banner" 
-  data-section-id="{{ section.id }}" 
-  data-section-type="header" 
-  data-sticky="{{ type_sticky }}" >
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'topbar' -%}
-        {% render 'header-topbar', 
-          text_topbar: block.settings.text_topbar, 
-          enable_login_topbar: block.settings.enable_login_topbar,
-          enable_money_topbar: block.settings.enable_money_topbar,
-          enable_language_topbar: block.settings.enable_language_topbar,
-          enable_social_topbar: block.settings.enable_social_topbar,
-          enable_name: section.settings.enable_name, 
-          enable_image: section.settings.enable_image
-         %}
+{% assign header_border_color = section.settings.background | color_mix: section.settings.textcolor, 86 %}
+{% render 'header-oncss', layout_header: section.settings.layout_header, header_border_color: header_border_color, type_sticky: 'none' %}
+<div class="site-header section-{{ section.id }} page-element is-moved-by-drawer" data-section-id="{{ section.id }}" data-section-type="header" data-sticky="none">
+  <div class="un-wrap un-store-tools">
+    {%- if section.settings.e_hd_currency and localization.available_countries.size > 1 -%}
+      {% render 'localization', id: 'HeaderCountryForm', enable_image: section.settings.enable_image, enable_name: section.settings.enable_name %}
     {%- endif -%}
-  {%- endfor -%}
-  
-  <div class="header-bottom py-2 py-lg-0 ">
-    <div class="">
-        {%- liquid
-          case layout_header
-          when 'logo-center-navigation-center'
-            render 'header-logo-center-nav-center', logoLeftNavigation: logoLeftNavigation, setWidth: setWidth
-          when 'logo-left-navigation-underleft'
-              render 'header-logo-left-nav-left', logoLeftNavigation: logoLeftNavigation, setWidth: setWidth
-          when 'logo-center-navigation-split'
-            render 'header-logo-center-split', setWidth: setWidth
-          when 'logo-center-navigation-drawer'
-            render 'header-logo-center-drawer', setWidth: setWidth
-          else
-            render 'header-logo-left', setWidth: setWidth
-          endcase
-        -%}
-    </div>
+    {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+      {% render 'localization-language', id: 'HeaderLanguageForm', enable_name: section.settings.enable_name %}
+    {%- endif -%}
+    <button type="button" class="btn d-lg-none modal__toggle-search-mobile" aria-label="{{ 'general.search.search' | t }}">
+      {% render 'icon-search' %}
+    </button>
+    {% render 'header-search', link_list_search: section.settings.link_list_search, e_search: section.settings.sidebar_search %}
+    {% render 'header-login' %}
+    {% if shop.customer_accounts_enabled or shop.customer_accounts_optional %}
+      <a class="site-header__link d-lg-none" href="{{ routes.account_url }}" aria-label="{{ 'layout.customer.account' | t }}">
+        {% render 'icon-user' %}
+      </a>
+    {% endif %}
+    {% render 'block-wishlist' %}
+    {% render 'block-cart' %}
   </div>
-</header>
-{%- render 'block-compare' -%}
-{%- if template != 'customers/login' -%}
-{% render 'popup-login' -%}
-{%- endif -%}
+</div>
+{% render 'block-compare' %}
+{% unless template == 'customers/login' %}
+  {% render 'popup-login' %}
+{% endunless %}
 {% schema %}
 {
   "name": "Header ",
