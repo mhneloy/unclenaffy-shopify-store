@@ -13,7 +13,7 @@
     "hero": {
       "type": "un-hero",
       "custom_css": [
-        "img{mix-blend-mode: screen;}"
+        "img {mix-blend-mode: screen;}"
       ],
       "settings": {
         "eyebrow": "Uncle Naffy Barbering",
@@ -98,14 +98,25 @@
         "button_type": "default:default"
       }
     },
+    "un_video_8yKeHp": {
+      "type": "un-video",
+      "name": "Uncle Naffy video",
+      "settings": {
+        "video": "shopify://files/videos/f04a1f87-58e0-44dd-acf5-2437b25338e1 (2).mp4",
+        "heading": "",
+        "description": "",
+        "space": 88,
+        "mobile_space": 52
+      }
+    },
     "services": {
       "type": "un-services",
       "blocks": {
         "haircut": {
           "type": "service",
           "settings": {
-            "title": "Haircut",
             "category": "Haircuts & grooming",
+            "title": "Haircut",
             "description": "A tailored cut with a clean finish.",
             "duration": "30 min",
             "price": "",
@@ -113,16 +124,14 @@
             "demo": true,
             "visible": true,
             "alt": "",
-            "demo_image": "fade",
-            "icon": "cut",
             "link": ""
           }
         },
         "beard": {
           "type": "service",
           "settings": {
-            "title": "Beard Trim",
             "category": "Haircuts & grooming",
+            "title": "Beard Trim",
             "description": "Shape and definition for your beard.",
             "duration": "20 min",
             "price": "",
@@ -130,16 +139,14 @@
             "demo": true,
             "visible": true,
             "alt": "",
-            "demo_image": "beard",
-            "icon": "beard",
             "link": ""
           }
         },
         "combo": {
           "type": "service",
           "settings": {
-            "title": "Haircut & Beard",
             "category": "Haircuts & grooming",
+            "title": "Haircut & Beard",
             "description": "A cut and beard trim in one appointment.",
             "duration": "45 min",
             "price": "",
@@ -147,8 +154,6 @@
             "demo": true,
             "visible": true,
             "alt": "",
-            "demo_image": "classic",
-            "icon": "combo",
             "link": ""
           }
         }
@@ -165,7 +170,9 @@
         "copy": "Explore the service menu to find the right appointment.",
         "show_images": true,
         "columns": 3,
-        "background": "",
+        "cta": "Book appointment",
+        "cta_link": "",
+        "photo_note": "",
         "space": 88,
         "mobile_space": 52,
         "padding_top": -4,
@@ -174,10 +181,13 @@
         "mobile_padding_bottom": -4,
         "margin_top": 0,
         "margin_bottom": 0,
+        "background": "",
+        "surface_color": "",
         "heading_color": "",
         "body_color": "",
         "eyebrow_color": "",
         "detail_color": "",
+        "price_color": "",
         "button_background": "",
         "button_text": "",
         "heading_type": "default:default",
@@ -186,15 +196,14 @@
         "body_size": 0,
         "eyebrow_type": "default:default",
         "detail_type": "default:default",
-        "button_type": "default:default",
-        "surface_color": "",
-        "price_color": ""
+        "button_type": "default:default"
       }
     }
   },
   "order": [
     "hero",
     "intro",
+    "un_video_8yKeHp",
     "services"
   ]
 }
