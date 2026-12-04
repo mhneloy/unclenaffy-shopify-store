@@ -1,0 +1,19 @@
+{% assign acuity_url = section_settings.acuity_url | default: settings.un_acuity_url | default: 'https://app.acuityscheduling.com/schedule.php?owner=40986984' %}
+{% if acuity_url != blank %}
+  <iframe class="un-booking-frame" title="Appointment scheduling" src="{{ acuity_url | escape }}&amp;ref=embedded_csp" width="100%" height="800" loading="lazy" allow="payment"></iframe>
+  <script src="https://embed.acuityscheduling.com/js/embed.js" defer></script>
+  <p><a class="un-button un-button--outline" href="{{ acuity_url | escape }}" target="_blank" rel="noopener">Open appointment scheduler</a></p>
+{% else %}
+  <div class="un-booking-preview">
+    <div class="un-booking-preview-copy">
+      <h3>{{ section_settings.placeholder_heading | escape }}</h3>
+      <p>{{ section_settings.placeholder_copy | escape }}</p>
+      <a class="un-button un-button--outline" href="{% render 'un-url', destination: 'prices' %}">Explore the price list</a>
+      {% if request.design_mode %}<p class="un-note">Use Add block in this section to choose your booking app.</p>{% endif %}
+    </div>
+    <figure class="un-editorial-media">
+      {% render 'un-demo-image', demo: 'towel', image: section_settings.image, alt: section_settings.image_alt, fallback_alt: 'Illustrative photo of hands preparing a hot towel', class: 'un-cover', sizes: '(min-width: 800px) 35vw, 90vw' %}
+      {% if section_settings.image == blank %}<figcaption>Illustrative photography</figcaption>{% endif %}
+    </figure>
+  </div>
+{% endif %}
