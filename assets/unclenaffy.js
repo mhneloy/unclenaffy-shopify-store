@@ -128,17 +128,75 @@
     const dialog = document.querySelector('[data-un-offers]');
     if (!dialog || typeof dialog.showModal !== 'function' || window.Shopify?.designMode) return;
 
-    const sessionKey = 'un-offers-shown';
-    const hasFeedback = dialog.querySelector('[data-un-offers-feedback]');
-    try {
-      if (!hasFeedback && sessionStorage.getItem(sessionKey)) return;
-      sessionStorage.setItem(sessionKey, 'true');
-    } catch {
-      // The popup can still open when storage is unavailable.
+    const subscribedKey = 'un-offers-subscribed';
+    const nextShowKey = 'un-offers-next-show';
+    const interval = 3 * 60 * 1000;
+    const memory = new Map();
+    let timer;
+
+    function read(key) {
+      try {
+        return window.localStorage.getItem(key) ?? memory.get(key);
+      } catch {
+        return memory.get(key);
+      }
+    }
+
+    function write(key, value) {
+      memory.set(key, value);
+      try {
+        window.localStorage.setItem(key, value);
+      } catch {
+        // Keep the current page working when browser storage is unavailable.
+      }
+    }
+
+    function postpone() {
+      write(nextShowKey, String(Date.now() + interval));
+    }
+
+    function open() {
+      postpone();
+      dialog.showModal();
+    }
+
+    function update() {
+      window.clearTimeout(timer);
+      if (read(subscribedKey)) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+      if (dialog.open || document.hidden) return;
+
+      const remaining = Number(read(nextShowKey)) - Date.now();
+      if (remaining > 0 && remaining <= interval) {
+        timer = window.setTimeout(update, remaining);
+      } else {
+        open();
+      }
     }
 
     dialog.querySelector('[data-un-offers-close]').addEventListener('click', () => dialog.close());
-    dialog.showModal();
+    if (dialog.querySelector('[data-un-offers-subscribed]')) {
+      if (!read(subscribedKey)) {
+        write(subscribedKey, 'true');
+        dialog.showModal();
+      }
+      return;
+    }
+
+    dialog.addEventListener('close', () => {
+      if (!read(subscribedKey)) postpone();
+      update();
+    });
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', update);
+    window.addEventListener('storage', (event) => {
+      if (event.key === subscribedKey || event.key === nextShowKey || event.key === null) update();
+    });
+
+    if (dialog.querySelector('[data-un-offers-error]') && !read(subscribedKey)) open();
+    else update();
   }
 
   document.addEventListener('keydown', (event) => {

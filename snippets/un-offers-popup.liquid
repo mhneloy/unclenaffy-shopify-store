@@ -16,7 +16,7 @@
     {% form 'customer', id: 'UnOffersForm' %}
       <input type="hidden" name="contact[tags]" value="newsletter">
       {% if form.posted_successfully? %}
-        <p class="un-offers-feedback" role="status" data-un-offers-feedback>Thanks for subscribing.</p>
+        <p class="un-offers-feedback" role="status" data-un-offers-subscribed>Thanks for subscribing.</p>
       {% else %}
         <label for="UnOffersEmail">Email address</label>
         <input
@@ -30,7 +30,7 @@
           {% if form.errors %}aria-invalid="true" aria-describedby="UnOffersErrors"{% endif %}
         >
         {% if form.errors %}
-          <div class="un-offers-feedback" id="UnOffersErrors" role="alert" data-un-offers-feedback>{{ form.errors | default_errors }}</div>
+          <div class="un-offers-feedback" id="UnOffersErrors" role="alert" data-un-offers-error>{{ form.errors | default_errors }}</div>
         {% endif %}
         <button class="un-button" type="submit">Subscribe</button>
       {% endif %}

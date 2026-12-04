@@ -259,6 +259,7 @@ body:not(.un-home) > #shopify-section-un-header:has(.un-header--sticky) { positi
   border-radius: 2px;
   background: var(--un-panel);
   color: var(--un-text);
+  text-align: center;
 }
 .un-offers::backdrop { background: #000a; }
 html:has(.un-offers[open]) { overflow: hidden; }
@@ -266,11 +267,12 @@ html:has(.un-offers[open]) { overflow: hidden; }
 .un-offers #UnOffersDescription { margin-top: .75rem; color: var(--un-muted); }
 .un-offers form { display: grid; gap: .5rem; margin-top: 1.25rem; }
 .un-offers label { margin: 0; font-size: .875rem; }
-.un-offers input { min-width: 0; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--un-line); border-radius: 2px; background: var(--un-bg); color: inherit; }
+.un-offers input { min-width: 0; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--un-line); border-radius: 2px; background: var(--un-bg); color: inherit; text-align: center; }
 .un-offers .un-button { margin-top: .25rem; }
 .un-offers .un-offers-close { position: absolute; inset: .4rem .4rem auto auto; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font-size: 1.625rem; line-height: 1; }
 .un-offers .un-offers-login { display: flex; justify-content: center; align-items: center; min-height: 44px; margin-top: .5rem; text-decoration: underline; }
 .un-offers-feedback { color: var(--un-accent-text); }
+.un-offers-feedback ul { padding-inline-start: 0; list-style-position: inside; }
 
 .un-footer { padding-block: var(--un-padding-top, 48px) var(--un-padding-bottom, 17px); border-top: 1px solid var(--un-line); background: var(--un-section-bg, var(--un-panel)); }
 .un-footer-grid { display: grid; grid-template-columns: 1.35fr .8fr .8fr; gap: 26px; padding-bottom: 36px; }
