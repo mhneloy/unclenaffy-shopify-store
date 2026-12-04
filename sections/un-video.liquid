@@ -12,6 +12,7 @@
     class="un-section un-video"
     {% if section.settings.heading != blank %}aria-labelledby="UnVideoHeading-{{ section.id }}"{% endif %}
     data-un-style
+    data-un-video
     style="{% render 'un-section-style', section: section %}--un-video-ratio: {{ aspect_ratio }};"
   >
     <div class="un-wrap">
@@ -26,12 +27,15 @@
         </div>
       {% endif %}
 
-      <div class="un-video-frame">
-        {% if video != blank %}
-          {{ video | video_tag: controls: true, playsinline: true, preload: 'none', image_size: '1600x', poster: poster_url }}
-        {% else %}
-          <p class="un-video-placeholder">Select or upload a video in this section’s settings.</p>
-        {% endif %}
+      <div class="un-video-stage">
+        <div class="un-video-frame">
+          {% if video != blank %}
+            {{ video | video_tag: controls: true, muted: true, playsinline: true, preload: 'none', image_size: '1600x', poster: poster_url }}
+            <button type="button" class="un-video-sound" data-un-video-sound hidden>Unmute</button>
+          {% else %}
+            <p class="un-video-placeholder">Select or upload a video in this section’s settings.</p>
+          {% endif %}
+        </div>
       </div>
     </div>
   </section>

@@ -1,6 +1,7 @@
 (() => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionCleanups = new WeakMap();
+  const videoObservers = new WeakMap();
   const headerObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(updateHeaderOffset) : null;
 
   function initialiseAerialPan(hero, button) {
@@ -98,8 +99,45 @@
     syncPreference();
   }
 
+  function initialiseVideo(section) {
+    const video = section.querySelector('video');
+    const soundButton = section.querySelector('[data-un-video-sound]');
+    if (!video || !soundButton) return;
+
+    video.muted = true;
+    function syncSound() {
+      soundButton.textContent = video.muted ? 'Unmute' : 'Mute';
+    }
+    soundButton.addEventListener('click', () => {
+      video.muted = !video.muted;
+      syncSound();
+    });
+    video.addEventListener('volumechange', syncSound);
+    syncSound();
+    soundButton.hidden = false;
+
+    function autoplay() {
+      if (!motionPreference.matches && video.paused) video.play().catch(() => {});
+    }
+
+    if (typeof IntersectionObserver !== 'function') {
+      autoplay();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.25) return;
+      observer.disconnect();
+      videoObservers.delete(section);
+      autoplay();
+    }, { threshold: 0.25 });
+    videoObservers.set(section, observer);
+    observer.observe(video);
+  }
+
   function initialiseSections(root) {
     root.querySelectorAll('[data-un-hero]').forEach(initialiseHero);
+    root.querySelectorAll('[data-un-video]').forEach(initialiseVideo);
     root.querySelectorAll('[data-un-map-load]').forEach((button) => { button.hidden = false; });
   }
 
@@ -239,6 +277,10 @@
   });
   document.addEventListener('shopify:section:unload', (event) => {
     event.target.querySelectorAll('[data-un-hero]').forEach((hero) => motionCleanups.get(hero)?.());
+    event.target.querySelectorAll('[data-un-video]').forEach((section) => {
+      videoObservers.get(section)?.disconnect();
+      videoObservers.delete(section);
+    });
   });
   window.addEventListener('scroll', syncHeader, { passive: true });
   initialiseSections(document);
