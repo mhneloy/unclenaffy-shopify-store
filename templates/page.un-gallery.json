@@ -1,0 +1,148 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "unclenaffy",
+  "sections": {
+    "masthead": {
+      "type": "un-editorial",
+      "settings": {
+        "anchor": "",
+        "eyebrow": "The work",
+        "heading": "Gallery.",
+        "founder_name": "",
+        "main_heading": true,
+        "copy": "<p>Explore the shape, texture and finish of different cuts. Bring a reference image to discuss at your appointment.</p>",
+        "note": "",
+        "image": "shopify://shop_images/IMG_9475.jpg",
+        "alt": "",
+        "demo_image": "chair",
+        "demo_alt": "Illustrative photo of close-up clipper work",
+        "demo_caption": "Illustrative photography",
+        "ratio": "landscape",
+        "alignment": "right",
+        "banner": true,
+        "cta": "Explore the gallery",
+        "destination": "about",
+        "link": "#gallery",
+        "background": "",
+        "space": 56,
+        "mobile_space": 40,
+        "padding_top": -4,
+        "padding_bottom": -4,
+        "mobile_padding_top": -4,
+        "mobile_padding_bottom": -4,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "heading_color": "",
+        "body_color": "",
+        "eyebrow_color": "",
+        "detail_color": "",
+        "button_background": "",
+        "button_text": "",
+        "heading_type": "default:default",
+        "heading_size": 0,
+        "body_type": "default:default",
+        "body_size": 0,
+        "eyebrow_type": "default:default",
+        "detail_type": "default:default",
+        "button_type": "default:default"
+      }
+    },
+    "work": {
+      "type": "un-gallery",
+      "blocks": {
+        "work": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative finished textured crop with a close fade",
+            "caption": "Textured crop",
+            "demo": "crop"
+          }
+        },
+        "beard": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative profile with a sculpted beard",
+            "caption": "Beard detail",
+            "demo": "beard"
+          }
+        },
+        "fade": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative side profile with a clean skin fade",
+            "caption": "Skin fade",
+            "demo": "fade"
+          }
+        },
+        "taper": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative curly top with a temple taper",
+            "caption": "Natural taper",
+            "demo": "taper"
+          }
+        },
+        "classic": {
+          "type": "photo",
+          "settings": {
+            "alt": "Illustrative classic scissor cut with a tidy neckline",
+            "caption": "Scissor cut",
+            "demo": "classic"
+          }
+        }
+      },
+      "block_order": [
+        "work",
+        "beard",
+        "fade",
+        "taper",
+        "classic"
+      ],
+      "settings": {
+        "eyebrow": "Cuts & finishes",
+        "heading": "The details up close.",
+        "cta": "Book an appointment",
+        "destination": "book",
+        "ratio": "portrait",
+        "columns": 3,
+        "feature_first": true,
+        "mobile_columns": "2",
+        "background": "",
+        "space": 88,
+        "mobile_space": 52,
+        "padding_top": -4,
+        "padding_bottom": -4,
+        "mobile_padding_top": -4,
+        "mobile_padding_bottom": -4,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "heading_color": "",
+        "body_color": "",
+        "eyebrow_color": "",
+        "detail_color": "",
+        "button_background": "",
+        "button_text": "",
+        "surface_color": "",
+        "heading_type": "default:default",
+        "heading_size": 0,
+        "body_type": "default:default",
+        "body_size": 0,
+        "eyebrow_type": "default:default",
+        "detail_type": "default:default",
+        "button_type": "default:default"
+      }
+    }
+  },
+  "order": [
+    "masthead",
+    "work"
+  ]
+}
