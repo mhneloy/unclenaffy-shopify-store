@@ -190,6 +190,7 @@
         "scalp"
       ],
       "settings": {
+        "anchor": "prices",
         "layout": "list",
         "eyebrow": "The service menu",
         "heading": "Cuts, grooming &  VIP service",

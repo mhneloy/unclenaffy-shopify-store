@@ -131,8 +131,8 @@
           "type": "service",
           "settings": {
             "category": "Haircuts & grooming",
-            "title": "Beard Trim",
-            "description": "Shape and definition for your beard.",
+            "title": "Teenagers Trim",
+            "description": "A tidy haircut for teenagers.",
             "duration": "20 min",
             "price": "",
             "from": false,

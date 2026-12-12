@@ -1,9 +1,19 @@
 {%- liquid
   assign s = section.settings
   assign layout = s.layout | default: 'list'
-  assign booking_url = s.cta_link | default: pages['book-appointment'].url | default: '/pages/book-appointment'
+  assign anchor = s.anchor
+  assign section_key = section.id | split: '__' | last
+  if anchor == blank and template.suffix == 'un-prices' and section_key == 'services'
+    assign anchor = 'prices'
+  endif
+  assign booking_url = s.cta_link
+  if booking_url == blank
+    capture booking_url
+      render 'un-url', destination: 'book'
+    endcapture
+  endif
 -%}
-<section class="un-section un-services un-services--{{ layout }}" data-un-style style="{% render 'un-section-style', section: section %}">
+<section{% if anchor != blank %} id="{{ anchor | handleize }}"{% endif %} class="un-section un-services un-services--{{ layout }}" data-un-style style="{% render 'un-section-style', section: section %}">
   <div class="un-wrap">
     {% if s.eyebrow != blank or s.heading != blank or s.copy != blank %}
       <header class="un-section-head">
@@ -112,6 +122,7 @@
   "class": "un-section-wrapper",
   "max_blocks": 50,
   "settings": [
+    {"type":"text","id":"anchor","label":"Section anchor"},
     {"type":"select","id":"layout","label":"Layout","default":"list","options":[{"value":"list","label":"Price list"},{"value":"cards","label":"Cards"}]},
     {"type":"text","id":"eyebrow","label":"Eyebrow"},
     {"type":"text","id":"heading","label":"Heading"},
