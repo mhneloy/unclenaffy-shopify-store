@@ -1,6 +1,10 @@
 {% assign s = section.settings %}
-{% assign address = settings.un_address | default: '18 Aviary Close, London, E16 1ES, United Kingdom' %}
-{% assign postcode = settings.un_postcode %}
+{% assign address = s.location_address | strip %}
+{% assign postcode = s.location_postcode | strip %}
+{% if address == blank %}
+  {% assign address = settings.un_address | default: '18 Aviary Close, London, E16 1ES, United Kingdom' %}
+  {% assign postcode = settings.un_postcode %}
+{% endif %}
 {%- capture map_address -%}
   {{ address }}{% if postcode != blank %}, {{ postcode }}{% endif %}
 {%- endcapture -%}
@@ -149,6 +153,8 @@
     {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Location & hours"},
     {"type":"text","id":"heading","label":"Heading","default":"Visit Uncle Naffy."},
     {"type":"textarea","id":"copy","label":"Introduction"},
+    {"type":"textarea","id":"location_address","label":"Location address","info":"Enter the address to display beneath the heading. Leave blank to use the default address."},
+    {"type":"text","id":"location_postcode","label":"Location postcode (optional)","info":"Enter a postcode here if it is not already included in the location address."},
     {"type":"textarea","id":"hours_summary","label":"Opening hours summary"},
     {"type":"text","id":"holiday","label":"Holiday hours note"},
     {"type":"header","content":"Map location"},
