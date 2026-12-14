@@ -7,6 +7,19 @@
 {% assign map_query = map_address | strip | url_encode %}
 {% assign default_map_url = 'https://maps.google.com/maps?output=embed&q=' | append: map_query %}
 {% assign map_url = s.map_url | default: default_map_url %}
+{% if s.map_code contains '<iframe' %}
+  {% assign iframe_attributes = s.map_code | split: '<iframe' | last | split: '>' | first %}
+  {% if iframe_attributes contains 'src="' %}
+    {% assign embed_url = iframe_attributes | split: 'src="' | last | split: '"' | first %}
+  {% elsif iframe_attributes contains "src='" %}
+    {% assign embed_url = iframe_attributes | split: "src='" | last | split: "'" | first %}
+  {% endif %}
+  {% assign embed_url = embed_url | strip | replace: '&amp;', '&' %}
+  {% assign embed_protocol = embed_url | slice: 0, 8 %}
+  {% if embed_protocol == 'https://' %}
+    {% assign map_url = embed_url %}
+  {% endif %}
+{% endif %}
 {% assign default_directions = 'https://www.google.com/maps/dir/?api=1&destination=' | append: map_query %}
 {% assign directions_url = settings.un_directions | default: default_directions %}
 {% assign has_hours = false %}
@@ -138,9 +151,11 @@
     {"type":"textarea","id":"copy","label":"Introduction"},
     {"type":"textarea","id":"hours_summary","label":"Opening hours summary"},
     {"type":"text","id":"holiday","label":"Holiday hours note"},
+    {"type":"header","content":"Map location"},
+    {"type":"textarea","id":"map_code","label":"Map iframe code","info":"In Google Maps, choose Share > Embed a map > Copy HTML, then paste the code here. This takes priority over the embed URL below."},
+    {"type":"url","id":"map_url","label":"Optional interactive map embed URL"},
     {"type":"image_picker","id":"map_image","label":"Static map image"},
     {"type":"text","id":"map_alt","label":"Map alt text"},
-    {"type":"url","id":"map_url","label":"Optional interactive map embed URL"},
     {"type":"checkbox","id":"show_reviews","label":"Show approved reviews","default":false},
     {"type":"checkbox","id":"show_feedback","label":"Enable Shopify feedback form","default":false},
     {"type":"richtext","id":"privacy","label":"Approved feedback privacy notice"},
